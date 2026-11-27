@@ -26,6 +26,8 @@ jobs:
 
       - name: Initialize Capacitor Android project
         run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then mv index.html www/index.html; fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "تواصل" "com.tawasal.app" --web-dir www
@@ -43,5 +45,4 @@ jobs:
         with:
           name: tawasal-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
           
